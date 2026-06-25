@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 interface NrbItem {
   post_title: string;
@@ -229,6 +232,19 @@ export default function NrbPage() {
               </div>
             </>
           )}
+
+          <div className="mt-8 border-t pt-8">
+            <YoutubeSection
+              query={sectionResources.nrb.youtubeQuery}
+              titleEn="NRB Exam Preparation Videos"
+              titleNe="एनआरबी परीक्षा तयारी भिडियोहरू"
+            />
+            <PdfResourceSection
+              pdfs={sectionResources.nrb.pdfs}
+              titleEn="NRB Study Materials"
+              titleNe="एनआरबी अध्ययन सामग्री"
+            />
+          </div>
         </div>
       </section>
     </div>

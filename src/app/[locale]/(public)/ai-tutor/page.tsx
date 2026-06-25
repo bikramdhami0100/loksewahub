@@ -10,6 +10,9 @@ import { Badge } from "@/components/ui/badge";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { useSession, signIn } from "next-auth/react";
 import { cn } from "@/lib/utils";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 interface Message {
   id: number;
@@ -360,6 +363,19 @@ export default function AiTutorPage() {
             </Button>
           </div>
         </div>
+      </div>
+
+      <div className="mt-8">
+        <YoutubeSection
+          query={sectionResources.aiTutor.youtubeQuery}
+          titleEn="Related Videos: AI Tutor & Study Tips"
+          titleNe="सम्बन्धित भिडियोहरू: एआई शिक्षक र अध्ययन सुझाव"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.aiTutor.pdfs}
+          titleEn="AI Study Resources"
+          titleNe="एआई अध्ययन स्रोतहरू"
+        />
       </div>
     </div>
   );

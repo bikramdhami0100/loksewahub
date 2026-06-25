@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 interface PscFile {
   id: number;
@@ -288,6 +291,19 @@ export default function PscPage() {
               </div>
             </>
           )}
+
+          <div className="mt-8 border-t pt-8">
+            <YoutubeSection
+              query={sectionResources.psc.youtubeQuery}
+              titleEn="PSC Exam Preparation Videos"
+              titleNe="लोकसेवा परीक्षा तयारी भिडियोहरू"
+            />
+            <PdfResourceSection
+              pdfs={sectionResources.psc.pdfs}
+              titleEn="PSC Study Materials"
+              titleNe="लोकसेवा अध्ययन सामग्री"
+            />
+          </div>
         </div>
       </section>
     </div>

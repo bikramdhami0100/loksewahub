@@ -50,7 +50,11 @@ export function usePaginatedApi<T = unknown>(
   page: number = 1,
   limit: number = 12
 ) {
-  const fullUrl = `${url}?page=${page}&limit=${limit}`;
+  const [base, existing] = url.split("?");
+  const params = new URLSearchParams(existing || "");
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+  const fullUrl = `${base}?${params}`;
   return useApi<{
     data: T[];
     pagination: { page: number; limit: number; total: number; totalPages: number };

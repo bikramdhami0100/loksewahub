@@ -15,6 +15,9 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 const categoryVariants: Record<string, "default" | "secondary" | "success" | "warning" | "destructive" | "outline"> = {
   vacancy: "default",
@@ -134,6 +137,18 @@ export default function NoticesPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.notices.youtubeQuery}
+          titleEn="Related Videos: Notices & Vacancies"
+          titleNe="सम्बन्धित भिडियोहरू: सूचना र विज्ञापन"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.notices.pdfs}
+          titleEn="Notice Resources"
+          titleNe="सूचना स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }

@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 export default function OldQuestionsPage() {
   const { t, locale } = useLocale();
@@ -165,6 +168,18 @@ export default function OldQuestionsPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.oldQuestions.youtubeQuery}
+          titleEn="Old Question Solution Videos"
+          titleNe="पुराना प्रश्न समाधान भिडियोहरू"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.oldQuestions.pdfs}
+          titleEn="Old Question Resources"
+          titleNe="पुराना प्रश्न स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }

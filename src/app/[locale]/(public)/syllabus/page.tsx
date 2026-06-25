@@ -14,6 +14,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 const examTypeBadge: Record<string, "default" | "secondary" | "success" | "warning" | "destructive" | "outline"> = {
   loksewa: "default",
@@ -128,6 +131,18 @@ export default function SyllabusPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.syllabus.youtubeQuery}
+          titleEn="Syllabus Preparation Videos"
+          titleNe="पाठ्यक्रम तयारी भिडियोहरू"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.syllabus.pdfs}
+          titleEn="Syllabus Resources"
+          titleNe="पाठ्यक्रम स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }

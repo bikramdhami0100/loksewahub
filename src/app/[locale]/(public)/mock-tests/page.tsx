@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 export default function MockTestsPage() {
   const { t, locale } = useLocale();
@@ -127,6 +130,18 @@ export default function MockTestsPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.mockTests.youtubeQuery}
+          titleEn="Mock Test Practice Videos"
+          titleNe="मोक टेस्ट अभ्यास भिडियोहरू"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.mockTests.pdfs}
+          titleEn="Mock Test Resources"
+          titleNe="मोक टेस्ट स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }

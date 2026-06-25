@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 interface PoliceItem {
   id: number;
@@ -180,6 +183,19 @@ export default function NepalPolicePage() {
               </div>
             </>
           )}
+
+          <div className="mt-8 border-t pt-8">
+            <YoutubeSection
+              query={sectionResources.nepalPolice.youtubeQuery}
+              titleEn="Nepal Police Exam Preparation Videos"
+              titleNe="नेपाल प्रहरी परीक्षा तयारी भिडियोहरू"
+            />
+            <PdfResourceSection
+              pdfs={sectionResources.nepalPolice.pdfs}
+              titleEn="Nepal Police Study Materials"
+              titleNe="नेपाल प्रहरी अध्ययन सामग्री"
+            />
+          </div>
         </div>
       </section>
     </div>

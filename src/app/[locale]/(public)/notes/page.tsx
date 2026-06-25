@@ -14,6 +14,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 export default function NotesPage() {
   const { t, locale } = useLocale();
@@ -144,6 +147,18 @@ export default function NotesPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.notes.youtubeQuery}
+          titleEn="Study Notes Videos"
+          titleNe="अध्ययन नोट्स भिडियोहरू"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.notes.pdfs}
+          titleEn="Note Resources"
+          titleNe="नोट स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }

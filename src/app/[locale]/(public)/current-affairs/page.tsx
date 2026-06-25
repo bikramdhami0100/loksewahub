@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useGsapFadeIn } from "@/hooks/use-gsap";
 import { usePaginatedApi } from "@/hooks/use-api";
+import { YoutubeSection } from "@/components/shared/YoutubeSection";
+import { PdfResourceSection } from "@/components/shared/PdfResourceSection";
+import { sectionResources } from "@/data/resourceLinks";
 
 const CATEGORIES = [
   "all", "politics", "economy", "sports", "science",
@@ -155,6 +158,18 @@ export default function CurrentAffairsPage() {
           />
         </>
       )}
+      <div className="mt-8 border-t pt-8">
+        <YoutubeSection
+          query={sectionResources.currentAffairs.youtubeQuery}
+          titleEn="Current Affairs Videos"
+          titleNe="समसामयिक विषय भिडियोहरू"
+        />
+        <PdfResourceSection
+          pdfs={sectionResources.currentAffairs.pdfs}
+          titleEn="Current Affairs Resources"
+          titleNe="समसामयिक विषय स्रोतहरू"
+        />
+      </div>
     </div>
   );
 }
